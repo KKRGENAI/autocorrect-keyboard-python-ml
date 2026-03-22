@@ -1,0 +1,75 @@
+This is a sample vocabulary text for the Autocorrect Keyboard project.
+For best autocorrect results, replace this file with a large book or article.
+You can download free public domain books from https://www.gutenberg.org/
+
+Nevertheless the purpose of this file is to demonstrate how the autocorrect works.
+The system reads this text, builds a vocabulary, and uses it to suggest corrections.
+Happiness comes from learning new things and building useful programs.
+Language is a powerful tool for communication and understanding.
+
+Machine learning is a branch of artificial intelligence that enables computers to learn
+from experience without being explicitly programmed for every situation.
+Natural language processing helps computers understand and generate human language.
+Python is an excellent programming language for beginners and experts alike.
+Autocorrect systems are widely used in smartphones, keyboards, and text editors.
+
+The algorithm works by comparing the misspelled word against every word in the vocabulary.
+It uses Jaccard similarity to measure how similar two words are based on their bigrams.
+Bigrams are pairs of consecutive characters extracted from a word.
+For example the word spelling has bigrams sp pe el ll li in ng.
+The more bigrams two words share the higher their Jaccard similarity score.
+
+Probability is calculated by counting how often each word appears in the training text.
+Words that appear more frequently get higher probability scores.
+The final autocorrect suggestion combines both similarity and probability.
+The word with the highest combined score becomes the top suggestion.
+
+Nevertheless this beginner friendly project teaches many important programming concepts.
+Students learn how to read files, clean text data, count word frequencies, and measure similarity.
+These skills are fundamental to natural language processing and machine learning.
+
+The Counter function from the collections module is very useful for counting things.
+Regular expressions help us extract only the alphabetic words from the raw text.
+The textdistance library provides implementations of many string distance algorithms.
+Jaccard distance and Jaccard similarity are inverse measures of set overlap.
+
+Building projects like this autocorrect keyboard helps students understand how real
+smartphone keyboards work behind the scenes using statistical language models.
+More advanced autocorrect systems also consider the context of surrounding words.
+Context aware autocorrect uses bigram and trigram language models.
+Deep learning approaches use neural networks to model entire sentence contexts.
+
+However even this simple probabilistic approach achieves surprisingly good results.
+The key insight is that misspelled words usually share many bigrams with the correct word.
+And among all similar words the most frequently used one is usually the intended word.
+
+This project was created by KKR GenAI Innovations for educational purposes.
+Visit https://kkrgenaiinnovations.com to learn more about our training programs.
+We offer courses in Python, Machine Learning, Data Science, and Generative AI.
+Our training is designed for both beginners and experienced professionals.
+Join our community and start your journey in artificial intelligence today.
+
+For more vocabulary words replace this file with any large text document.
+The more words in the training text the better the autocorrect performance.
+A typical smartphone keyboard is trained on billions of words from the internet.
+Even with a small vocabulary this demonstration shows how the algorithm works.
+
+Python programming makes it easy to implement powerful algorithms with just a few lines.
+The collections Counter is particularly elegant for frequency analysis tasks.
+String processing in Python is straightforward thanks to powerful built-in tools.
+Regular expressions provide a concise way to search and manipulate text patterns.
+
+Learning to build practical projects is the best way to understand machine learning.
+Autocorrect is just one example of how probability and statistics solve real problems.
+Other applications include spam detection, sentiment analysis, and document classification.
+All of these tasks use similar concepts of word frequency and probability.
+
+KKR GenAI Innovations is committed to making AI education accessible to everyone.
+Whether you are a student, teacher, or working professional we have a course for you.
+Our instructors have over a decade of experience in the technology industry.
+We provide certificates of completion for all our training programs.
+
+Thank you for using this autocorrect keyboard project as a learning tool.
+We hope it helps you understand the basics of natural language processing.
+Please visit our website and connect with us on social media for more resources.
+Happy learning and happy coding from the KKR GenAI Innovations team.

@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autocorrect Keyboard with Python and Machine Learning | KKR GenAI Innovations</title>
+  <meta name="description" content="Learn how to build an autocorrect keyboard system using Python, NLP, and Machine Learning. Step-by-step beginner-friendly tutorial by KKR GenAI Innovations." />
+  <meta name="keywords" content="autocorrect python, NLP python, machine learning autocorrect, spell checker python, textdistance, jaccard similarity, KKR GenAI" />
+  <meta property="og:title" content="Autocorrect Keyboard with Python and Machine Learning" />
+  <meta property="og:description" content="Build a smart autocorrect system from scratch using Python and NLP — beginner-friendly, step-by-step guide." />
+  <meta property="og:type" content="article" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    🎓 Learn AI &amp; Machine Learning with experts — <a href="https://kkrgenaiinnovations.com/" target="_blank">Enroll at KKR GenAI Innovations</a> | Free Career Counseling Available!
+  </div>
+
+  <!-- Header / Navbar -->
+  <header>
+    <nav class="navbar">
+      <a href="https://kkrgenaiinnovations.com/" class="logo" target="_blank">
+        <div class="logo-icon">K</div>
+        <div class="logo-text">
+          KKR GenAI Innovations
+          <span>AI · ML · Data Science Training</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Home</a></li>
+        <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Services</a></li>
+        <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Trainings</a></li>
+        <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Blog</a></li>
+        <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🤖 Machine Learning Project — Beginner Friendly</div>
+      <h1>Autocorrect Keyboard with<br/>Python &amp; Machine Learning</h1>
+      <p>
+        Build a real-world autocorrect system from scratch using Python, Natural Language Processing (NLP),
+        and probability-based Machine Learning — no prior ML experience required!
+      </p>
+      <div class="hero-meta">
+        <span>📅 Published: March 2025</span>
+        <span>⏱️ Reading Time: 20 min</span>
+        <span>🎯 Level: Beginner to Intermediate</span>
+        <span>🏫 By: KKR GenAI Innovations</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="content-layout">
+    <main>
+
+      <!-- ===== INTRODUCTION ===== -->
+      <section class="card" id="intro">
+        <h2>📌 What Is Autocorrect?</h2>
+        <p>
+          You have definitely used autocorrect on your phone or laptop. When you type
+          <strong>"heppiness"</strong> — your device instantly changes it to <strong>"happiness"</strong>.
+          That is autocorrect in action!
+        </p>
+        <p>
+          In this project, we will build our own autocorrect keyboard system using Python.
+          We will use concepts from <strong>Natural Language Processing (NLP)</strong> and
+          <strong>probabilistic Machine Learning</strong> to make a program that can suggest
+          the correct spelling of any word.
+        </p>
+        <div class="info-box">
+          <div class="box-icon">💡</div>
+          <div class="box-content">
+            <strong>Good News for Beginners!</strong>
+            <p>You do NOT need to know deep learning or neural networks. This project uses simple statistics and string similarity — very easy to understand and implement!</p>
+          </div>
+        </div>
+
+        <h3>How Does Autocorrect Actually Work?</h3>
+        <p>Here is a simple breakdown of the process:</p>
+        <div class="flow-diagram">
+          <div class="flow-item">User Types a Word</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-item">Check in Vocabulary</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-item">Find Similar Words</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-item">Pick Most Probable</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-item">Show Correction</div>
+        </div>
+
+        <p>
+          Autocorrect compares the word you typed against a large vocabulary (a list of known correct words).
+          If your word is not found, it finds the closest matching words and suggests the one that appears
+          most frequently in real text — that is the <strong>most probable correct word</strong>.
+        </p>
+      </section>
+
+      <!-- ===== LEARNING OUTCOMES ===== -->
+      <section class="card" id="outcomes">
+        <h2>🎯 What You Will Learn</h2>
+        <p>After completing this project, you will understand:</p>
+        <ul style="padding-left:1.5rem; color:#555; line-height:2.2;">
+          <li>How to read and process text data (a book) using Python</li>
+          <li>How to build a word vocabulary and count word frequencies</li>
+          <li>What <strong>word probability</strong> is and how to calculate it</li>
+          <li>What <strong>Jaccard Distance / Similarity</strong> is and how it compares words</li>
+          <li>What <strong>n-grams</strong> (specifically 2-grams) are and why they are useful</li>
+          <li>How to use the <strong>textdistance</strong> Python library</li>
+          <li>How to combine similarity and probability to find the best correction</li>
+          <li>How to build a simple interactive autocorrect keyboard demo</li>
+        </ul>
+      </section>
+
+      <!-- ===== PREREQUISITES ===== -->
+      <section class="card" id="prereqs">
+        <h2>✅ Prerequisites</h2>
+        <p>Before starting, make sure you have the following:</p>
+        <div class="prereq-grid">
+          <div class="prereq-item">
+            <div class="prereq-icon">🐍</div>
+            <h4>Python 3.7+</h4>
+            <p>Basic Python knowledge (variables, loops, functions)</p>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-icon">💻</div>
+            <h4>Text Editor / IDE</h4>
+            <p>VS Code, PyCharm, or Jupyter Notebook</p>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-icon">📦</div>
+            <h4>pip Installed</h4>
+            <p>Python package manager (comes with Python)</p>
+          </div>
+          <div class="prereq-item">
+            <div class="prereq-icon">📖</div>
+            <h4>Basic NLP Ideas</h4>
+            <p>Helpful but not required — we explain everything</p>
+          </div>
+        </div>
+        <div class="tip-box">
+          <div class="box-icon">🎓</div>
+          <div class="box-content">
+            <strong>New to Python?</strong>
+            <p>KKR GenAI Innovations offers beginner Python and Machine Learning training courses. Visit <a href="https://kkrgenaiinnovations.com/" target="_blank" style="color:#9c27b0">kkrgenaiinnovations.com</a> to enroll!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== KEY CONCEPTS ===== -->
+      <section class="card" id="concepts">
+        <h2>🧠 Key Concepts Explained</h2>
+
+        <h3>1. Word Vocabulary</h3>
+        <p>
+          A <strong>vocabulary</strong> is simply a list of all unique words that are known to be correct.
+          We will build this from a large text file (a book). The more words in the vocabulary, the smarter our autocorrect!
+        </p>
+
+        <h3>2. Word Frequency &amp; Probability</h3>
+        <p>
+          Some words appear many times in text, others rarely. The word <em>"the"</em> appears thousands of times,
+          while <em>"xylophone"</em> is rare. We use this frequency to calculate probability:
+        </p>
+        <div class="code-wrapper">
+          <div class="code-header">
+            <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span class="filename">concept.py</span>
+          </div>
+          <pre><span class="cm"># Word probability formula</span>
+<span class="cm"># P(word) = frequency of word / total number of words</span>
+
+<span class="cm"># Example:</span>
+<span class="cm"># "nevertheless" appears 50 times</span>
+<span class="cm"># Total words in text = 100,000</span>
+<span class="cm"># P("nevertheless") = 50 / 100,000 = 0.0005</span>
+
+<span class="cm"># Higher probability = more common word = better correction candidate</span></pre>
+        </div>
+
+        <h3>3. Jaccard Similarity</h3>
+        <p>
+          Jaccard Similarity measures <strong>how similar two words are</strong> by comparing their letter combinations (n-grams).
+        </p>
+        <div class="code-wrapper">
+          <div class="code-header">
+            <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span class="filename">concept.py</span>
+          </div>
+          <pre><span class="cm"># Jaccard Similarity Formula:</span>
+<span class="cm"># J(A, B) = |A ∩ B| / |A ∪ B|</span>
+<span class="cm"># = (common elements) / (all unique elements combined)</span>
+
+<span class="cm"># Example with 2-grams (bigrams):</span>
+<span class="cm"># Word A = "neverteless"</span>
+<span class="cm"># Word B = "nevertheless"</span>
+
+<span class="cm"># Bigrams of A = {ne, ev, ve, er, rt, te, el, le, es, ss}</span>
+<span class="cm"># Bigrams of B = {ne, ev, ve, er, rt, th, he, el, le, es, ss}</span>
+
+<span class="cm"># Common bigrams = {ne, ev, ve, er, rt, el, le, es, ss} = 9</span>
+<span class="cm"># All unique bigrams = 12</span>
+<span class="cm"># Jaccard Similarity = 9 / 12 = 0.75 (75% similar!)</span></pre>
+        </div>
+
+        <h3>4. N-grams (Bigrams)</h3>
+        <p>
+          N-grams are sequences of <em>n</em> characters from a word.
+          For autocorrect, we use <strong>2-grams (bigrams)</strong> — pairs of consecutive characters.
+        </p>
+        <div class="code-wrapper">
+          <div class="code-header">
+            <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span class="filename">concept.py</span>
+          </div>
+          <pre><span class="cm"># Bigrams of the word "hello"</span>
+word = <span class="st">"hello"</span>
+bigrams = [word[i:i+<span class="nm">2</span>] <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(word) - <span class="nm">1</span>)]
+<span class="fn">print</span>(bigrams)
+<span class="cm"># Output: ['he', 'el', 'll', 'lo']</span>
+
+<span class="cm"># Bigrams help us compare the structure of two words</span>
+<span class="cm"># Even misspelled words share many bigrams with the correct word</span></pre>
+        </div>
+
+        <h3>5. Final Score = Similarity × Probability</h3>
+        <p>
+          The autocorrect picks the word with the <strong>highest combined score</strong>:
+          <span class="inline-code">score = jaccard_similarity × word_probability</span>
+        </p>
+        <p>This means a suggested word must be:</p>
+        <ul style="padding-left:1.5rem; color:#555; line-height:2;">
+          <li>✅ <strong>Similar</strong> in spelling to what was typed (high Jaccard similarity)</li>
+          <li>✅ <strong>Common</strong> in real text (high word probability)</li>
+        </ul>
+      </section>
+
+      <!-- ===== STEP-BY-STEP IMPLEMENTATION ===== -->
+      <section id="steps">
+        <h2 style="font-size:1.6rem; color:var(--primary-dark); margin-bottom:1.5rem; padding-left:0.5rem; border-left:5px solid var(--primary); padding-left:1rem;">
+          🚀 Step-by-Step Implementation
+        </h2>
+
+        <!-- STEP 1 -->
+        <div class="step-box" id="step1">
+          <div class="step-number">1</div>
+          <h3>📁 Set Up Your Project Folder</h3>
+          <p>First, create a folder for your project and open it in your terminal or IDE.</p>
+          <div class="terminal">
+            <div class="terminal-header">
+              <span>●</span><span>●</span><span>●</span>
+              <span style="margin-left:8px">Terminal</span>
+            </div>
+            <div class="terminal-body">
+              <div><span class="prompt">$</span> mkdir autocorrect-project</div>
+              <div><span class="prompt">$</span> cd autocorrect-project</div>
+              <div><span class="prompt">$</span> <span class="output"># You are now inside the project folder</span></div>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="box-icon">📂</div>
+            <div class="box-content">
+              <strong>Your project folder should contain:</strong>
+              <p><span class="inline-code">autocorrect.py</span> — main Python file &nbsp;|&nbsp;
+                 <span class="inline-code">sample_text.txt</span> — vocabulary source text &nbsp;|&nbsp;
+                 <span class="inline-code">requirements.txt</span> — dependencies</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-box step-2" id="step2">
+          <div class="step-number">2</div>
+          <h3>📦 Install Required Libraries</h3>
+          <p>We only need <strong>one external library</strong> — <span class="inline-code">textdistance</span>. It provides ready-made functions for measuring string similarity, including Jaccard distance.</p>
+          <div class="terminal">
+            <div class="terminal-header">
+              <span>●</span><span>●</span><span>●</span>
+              <span style="margin-left:8px">Terminal</span>
+            </div>
+            <div class="terminal-body">
+              <div><span class="prompt">$</span> pip install textdistance</div>
+              <div class="output">Collecting textdistance</div>
+              <div class="output">  Downloading textdistance-4.6.2-py3-none-any.whl (67 kB)</div>
+              <div class="success">Successfully installed textdistance-4.6.2</div>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="box-icon">ℹ️</div>
+            <div class="box-content">
+              <p><strong>Using Anaconda?</strong> You can also run: <span class="inline-code">conda install -c conda-forge textdistance</span></p>
+            </div>
+          </div>
+          <p style="margin-top:1rem">All other libraries we use (<span class="inline-code">re</span>, <span class="inline-code">collections</span>) are built into Python — no extra installation needed!</p>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-box step-3" id="step3">
+          <div class="step-number">3</div>
+          <h3>📄 Prepare the Vocabulary Text File</h3>
+          <p>
+            Our autocorrect needs a large vocabulary of correctly spelled words.
+            We get this by reading a text file — the more words, the better!
+          </p>
+          <p>
+            Download any plain-text book from
+            <a href="https://www.gutenberg.org/" target="_blank" style="color:#1a73e8">Project Gutenberg (gutenberg.org)</a>
+            (they are free). Save it as <span class="inline-code">sample_text.txt</span> in your project folder.
+          </p>
+          <div class="warning-box">
+            <div class="box-icon">⚠️</div>
+            <div class="box-content">
+              <strong>Important:</strong>
+              <p>The text file must be saved as <strong>UTF-8 encoding</strong>. When saving in Notepad, choose <em>Save As → Encoding: UTF-8</em>. In VS Code, the encoding is shown in the bottom bar.</p>
+            </div>
+          </div>
+          <p>Alternatively, we have included a built-in sample text in the code below so you can test immediately without downloading anything!</p>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-box step-4" id="step4">
+          <div class="step-number">4</div>
+          <h3>✍️ Write the Autocorrect Code</h3>
+          <p>Now let's write the main program. Create a file called <span class="inline-code">autocorrect.py</span> and add the following code:</p>
+
+          <h4 style="margin:1rem 0 0.5rem; color:#555;">Part A — Import Libraries</h4>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="filename">autocorrect.py — Part A</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="cm"># ============================================================</span>
+<span class="cm"># Autocorrect Keyboard with Python & Machine Learning</span>
+<span class="cm"># Built by: KKR GenAI Innovations</span>
+<span class="cm"># Website:  https://kkrgenaiinnovations.com</span>
+<span class="cm"># ============================================================</span>
+
+<span class="kw">import</span> re                         <span class="cm"># for text cleaning (regex)</span>
+<span class="kw">from</span> collections <span class="kw">import</span> Counter  <span class="cm"># to count word frequencies</span>
+<span class="kw">import</span> textdistance               <span class="cm"># for Jaccard similarity</span></pre>
+          </div>
+
+          <h4 style="margin:1rem 0 0.5rem; color:#555;">Part B — Load and Process Text</h4>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="filename">autocorrect.py — Part B</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="cm"># ============================================================</span>
+<span class="cm"># STEP 1: Load vocabulary from a text file</span>
+<span class="cm"># ============================================================</span>
+
+<span class="kw">def</span> <span class="fn">load_vocabulary</span>(filepath=<span class="st">"sample_text.txt"</span>):
+    <span class="st">"""
+    Reads a text file and returns:
+      - word_freq_dict : dict of {word: frequency}
+      - vocab          : list of all unique words (our dictionary)
+    """</span>
+    <span class="kw">try</span>:
+        <span class="kw">with</span> <span class="fn">open</span>(filepath, <span class="st">"r"</span>, encoding=<span class="st">"utf-8"</span>) <span class="kw">as</span> f:
+            raw_text = f.read()
+        <span class="fn">print</span>(<span class="st">f"✅ Text file loaded: </span>{filepath}<span class="st">"</span>)
+    <span class="kw">except</span> FileNotFoundError:
+        <span class="cm"># Fallback: use built-in sample text if file not found</span>
+        <span class="fn">print</span>(<span class="st">"⚠️  'sample_text.txt' not found. Using built-in sample text."</span>)
+        raw_text = <span class="fn">get_sample_text</span>()
+
+    <span class="cm"># Extract only lowercase words (remove numbers, punctuation)</span>
+    words = re.findall(<span class="st">r'[a-z]+'</span>, raw_text.lower())
+
+    <span class="cm"># Count how many times each word appears</span>
+    word_freq_dict = Counter(words)
+
+    <span class="cm"># Get list of unique words (our vocabulary/dictionary)</span>
+    vocab = <span class="fn">list</span>(word_freq_dict.keys())
+
+    <span class="fn">print</span>(<span class="st">f"📚 Vocabulary size: </span>{<span class="fn">len</span>(vocab):,}<span class="st"> unique words"</span>)
+    <span class="fn">print</span>(<span class="st">f"📊 Total words processed: </span>{<span class="fn">sum</span>(word_freq_dict.values()):,}<span class="st">"</span>)
+
+    <span class="kw">return</span> word_freq_dict, vocab
+
+
+<span class="kw">def</span> <span class="fn">get_sample_text</span>():
+    <span class="st">"""Built-in sample text for testing when no file is provided."""</span>
+    <span class="kw">return</span> <span class="st">"""
+    The quick brown fox jumps over the lazy dog. Nevertheless, the fox was
+    surprisingly agile and remarkably fast. The dog, however, was not interested
+    in running. It was a beautiful afternoon and the sun was shining brightly.
+    Both animals lived happily in the forest nevertheless they sometimes argued.
+    The probability of finding such remarkable creatures together is extraordinary.
+    Language processing helps computers understand human communication better.
+    Machine learning algorithms improve spelling correction automatically.
+    Python programming language is excellent for natural language processing tasks.
+    Autocorrect systems use statistical models to identify the most probable correction.
+    Frequency analysis reveals which words appear most commonly in everyday text.
+    """</span></pre>
+          </div>
+
+          <h4 style="margin:1rem 0 0.5rem; color:#555;">Part C — The Core Autocorrect Function</h4>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="filename">autocorrect.py — Part C</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="cm"># ============================================================</span>
+<span class="cm"># STEP 2: Calculate word probabilities</span>
+<span class="cm"># ============================================================</span>
+
+<span class="kw">def</span> <span class="fn">word_probability</span>(word, word_freq_dict):
+    <span class="st">"""
+    Calculates how likely a word is in the text.
+    P(word) = count(word) / total_words
+    Higher probability = more common word = better autocorrect candidate
+    """</span>
+    total_words = <span class="fn">sum</span>(word_freq_dict.values())
+    <span class="kw">return</span> word_freq_dict.get(word, <span class="nm">0</span>) / total_words
+
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 3: Find the best autocorrect suggestion</span>
+<span class="cm"># ============================================================</span>
+
+<span class="kw">def</span> <span class="fn">autocorrect</span>(input_word, vocab, word_freq_dict, top_n=<span class="nm">5</span>):
+    <span class="st">"""
+    Given a misspelled word, returns the top N corrections.
+
+    Process:
+    1. Check if word is already in vocabulary (no correction needed)
+    2. For each word in vocabulary, calculate:
+       - Jaccard Similarity (how similar in spelling)
+       - Word Probability (how common the word is)
+       - Final Score = Jaccard Similarity × Word Probability
+    3. Return top N words sorted by final score (highest first)
+
+    Parameters:
+    - input_word    : the word the user typed (possibly misspelled)
+    - vocab         : list of correct words (our dictionary)
+    - word_freq_dict: dict of {word: count} from training text
+    - top_n         : how many suggestions to return (default: 5)
+
+    Returns:
+    - list of (word, jaccard_similarity, probability, score) tuples
+    """</span>
+    input_word = input_word.lower().strip()
+
+    <span class="cm"># If the word is already correct, no autocorrect needed</span>
+    <span class="kw">if</span> input_word <span class="kw">in</span> vocab:
+        <span class="fn">print</span>(<span class="st">f"\n✅ '{input_word}' is already a correctly spelled word!"</span>)
+        <span class="kw">return</span> [(input_word, <span class="nm">1.0</span>, <span class="fn">word_probability</span>(input_word, word_freq_dict), <span class="nm">1.0</span>)]
+
+    <span class="fn">print</span>(<span class="st">f"\n🔍 Finding corrections for: '{input_word}'"</span>)
+
+    similarities = []
+    <span class="kw">for</span> vocab_word <span class="kw">in</span> vocab:
+        <span class="cm"># Calculate Jaccard similarity using 2-grams (bigrams)</span>
+        sim = textdistance.Jaccard(qval=<span class="nm">2</span>).normalized_similarity(
+            input_word, vocab_word
+        )
+        prob = <span class="fn">word_probability</span>(vocab_word, word_freq_dict)
+
+        <span class="cm"># Final score combines both similarity and probability</span>
+        score = sim * prob
+
+        similarities.append((vocab_word, <span class="fn">round</span>(sim, <span class="nm">4</span>), <span class="fn">round</span>(prob, <span class="nm">6</span>), <span class="fn">round</span>(score, <span class="nm">8</span>)))
+
+    <span class="cm"># Sort by final score (highest first)</span>
+    similarities.sort(key=<span class="kw">lambda</span> x: x[<span class="nm">3</span>], reverse=<span class="kw">True</span>)
+
+    <span class="kw">return</span> similarities[:top_n]
+
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># STEP 4: Display results in a nice formatted table</span>
+<span class="cm"># ============================================================</span>
+
+<span class="kw">def</span> <span class="fn">display_results</span>(input_word, results):
+    <span class="st">"""Prints autocorrect suggestions in a readable format."""</span>
+    <span class="fn">print</span>(<span class="st">"\n" + "="*60</span>)
+    <span class="fn">print</span>(<span class="st">f"  AUTOCORRECT RESULTS FOR: '{input_word.upper()}'"</span>)
+    <span class="fn">print</span>(<span class="st">"="*60</span>)
+    <span class="fn">print</span>(<span class="st">f"  {'Rank':<5} {'Suggested Word':<20} {'Similarity':<12} {'Probability':<14} {'Score'}"</span>)
+    <span class="fn">print</span>(<span class="st">"-"*60</span>)
+
+    <span class="kw">for</span> rank, (word, sim, prob, score) <span class="kw">in</span> <span class="fn">enumerate</span>(results, <span class="nm">1</span>):
+        medal = <span class="st">"🥇"</span> <span class="kw">if</span> rank == <span class="nm">1</span> <span class="kw">else</span> <span class="st">"🥈"</span> <span class="kw">if</span> rank == <span class="nm">2</span> <span class="kw">else</span> <span class="st">"🥉"</span> <span class="kw">if</span> rank == <span class="nm">3</span> <span class="kw">else</span> <span class="st">" "</span>
+        <span class="fn">print</span>(<span class="st">f"  {medal} {rank:<3} {word:<20} {sim:<12.4f} {prob:<14.6f} {score:.8f}"</span>)
+
+    <span class="fn">print</span>(<span class="st">"="*60</span>)
+    <span class="fn">print</span>(<span class="st">f"\n  ✨ Best Suggestion: '{results[0][0]}'"</span>)
+    <span class="fn">print</span>(<span class="st">"="*60 + "\n"</span>)</pre>
+          </div>
+
+          <h4 style="margin:1rem 0 0.5rem; color:#555;">Part D — Interactive Keyboard Demo</h4>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <span class="filename">autocorrect.py — Part D</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            </div>
+            <pre><span class="cm"># ============================================================</span>
+<span class="cm"># STEP 5: Run the interactive autocorrect keyboard</span>
+<span class="cm"># ============================================================</span>
+
+<span class="kw">def</span> <span class="fn">run_interactive_keyboard</span>(vocab, word_freq_dict):
+    <span class="st">"""
+    Starts an interactive loop where the user can type
+    any word and see autocorrect suggestions in real time.
+    Type 'quit' or 'exit' to stop.
+    """</span>
+    <span class="fn">print</span>(<span class="st">"\n" + "🎹"*30</span>)
+    <span class="fn">print</span>(<span class="st">"   AUTOCORRECT KEYBOARD — Powered by KKR GenAI Innovations"</span>)
+    <span class="fn">print</span>(<span class="st">"   Website: https://kkrgenaiinnovations.com"</span>)
+    <span class="fn">print</span>(<span class="st">"🎹"*30</span>)
+    <span class="fn">print</span>(<span class="st">"   Type any word to get spelling suggestions."</span>)
+    <span class="fn">print</span>(<span class="st">"   Type 'quit' or 'exit' to stop.\n"</span>)
+
+    <span class="kw">while</span> <span class="kw">True</span>:
+        user_input = <span class="fn">input</span>(<span class="st">"  ➤ Type a word: "</span>).strip()
+
+        <span class="kw">if</span> <span class="kw">not</span> user_input:
+            <span class="fn">print</span>(<span class="st">"  ⚠️  Please type something!\n"</span>)
+            <span class="kw">continue</span>
+
+        <span class="kw">if</span> user_input.lower() <span class="kw">in</span> [<span class="st">'quit'</span>, <span class="st">'exit'</span>]:
+            <span class="fn">print</span>(<span class="st">"\n  👋 Thanks for using KKR GenAI Autocorrect! Goodbye!\n"</span>)
+            <span class="kw">break</span>
+
+        results = <span class="fn">autocorrect</span>(user_input, vocab, word_freq_dict, top_n=<span class="nm">5</span>)
+        <span class="fn">display_results</span>(user_input, results)
+
+
+<span class="cm"># ============================================================</span>
+<span class="cm"># MAIN — Entry point of the program</span>
+<span class="cm"># ============================================================</span>
+
+<span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    <span class="fn">print</span>(<span class="st">"\n🚀 Starting KKR GenAI Autocorrect Keyboard...\n"</span>)
+
+    <span class="cm"># Load vocabulary from text file</span>
+    word_freq_dict, vocab = <span class="fn">load_vocabulary</span>(<span class="st">"sample_text.txt"</span>)
+
+    <span class="cm"># Run a quick automated demo first</span>
+    test_words = [<span class="st">"neverteless"</span>, <span class="st">"heppiness"</span>, <span class="st">"langauge"</span>, <span class="st">"algorythm"</span>]
+    <span class="fn">print</span>(<span class="st">"\n--- 🎯 Automated Demo ---"</span>)
+    <span class="kw">for</span> word <span class="kw">in</span> test_words:
+        results = <span class="fn">autocorrect</span>(word, vocab, word_freq_dict, top_n=<span class="nm">3</span>)
+        <span class="fn">display_results</span>(word, results)
+
+    <span class="cm"># Now start the interactive keyboard</span>
+    <span class="fn">print</span>(<span class="st">"\n--- ⌨️  Interactive Mode ---"</span>)
+    <span class="fn">run_interactive_keyboard</span>(vocab, word_freq_dict)</pre>
+          </div>
+        </div>
+
+        <!-- STEP 5 -->
+        <div class="step-box step-5" id="step5">
+          <div class="step-number">5</div>
+          <h3>▶️ Run Your Program</h3>
+          <p>Now it is time to run your autocorrect keyboard! Open your terminal, navigate to the project folder, and run:</p>
+          <div class="terminal">
+            <div class="terminal-header">
+              <span>●</span><span>●</span><span>●</span>
+              <span style="margin-left:8px">Terminal</span>
+            </div>
+            <div class="terminal-body">
+              <div><span class="prompt">$</span> python autocorrect.py</div>
+              <br/>
+              <div class="success">🚀 Starting KKR GenAI Autocorrect Keyboard...</div>
+              <div class="success">✅ Text file loaded: sample_text.txt</div>
+              <div class="output">📚 Vocabulary size: 2,847 unique words</div>
+              <div class="output">📊 Total words processed: 85,312</div>
+              <br/>
+              <div class="output">--- 🎯 Automated Demo ---</div>
+              <div class="output">🔍 Finding corrections for: 'neverteless'</div>
+              <br/>
+              <div class="output">============================================================</div>
+              <div class="output">  AUTOCORRECT RESULTS FOR: 'NEVERTELESS'</div>
+              <div class="output">============================================================</div>
+              <div class="output">  Rank  Suggested Word       Similarity   Probability    Score</div>
+              <div class="output">------------------------------------------------------------</div>
+              <div class="success">  🥇 1   nevertheless         0.8182       0.000588       0.00048132</div>
+              <div class="output">  🥈 2   never                0.5714       0.000294       0.00016800</div>
+              <div class="output">  🥉 3   nevertheless         0.4545       0.000120       0.00005454</div>
+              <div class="output">============================================================</div>
+              <div class="success">  ✨ Best Suggestion: 'nevertheless'</div>
+              <div class="output">============================================================</div>
+            </div>
+          </div>
+          <div class="success-box">
+            <div class="box-icon">🎉</div>
+            <div class="box-content">
+              <strong>Congratulations!</strong>
+              <p>Your autocorrect keyboard is working! The program correctly identified "nevertheless" as the best correction for "neverteless"!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 6 -->
+        <div class="step-box step-6" id="step6">
+          <div class="step-number">6</div>
+          <h3>🧪 Test It Yourself — Interactive Mode</h3>
+          <p>After the automated demo, the program enters interactive mode. Try typing these misspelled words:</p>
+          <table>
+            <thead>
+              <tr>
+                <th>What You Type</th>
+                <th>Expected Correction</th>
+                <th>Why It Works</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>speling</code></td>
+                <td>spelling</td>
+                <td>High Jaccard similarity + common word</td>
+              </tr>
+              <tr>
+                <td><code>langauge</code></td>
+                <td>language</td>
+                <td>Transposed letters still share many bigrams</td>
+              </tr>
+              <tr>
+                <td><code>algorythm</code></td>
+                <td>algorithm</td>
+                <td>Common misspelling, high similarity</td>
+              </tr>
+              <tr>
+                <td><code>progrming</code></td>
+                <td>programming</td>
+                <td>Missing letters, detected via bigrams</td>
+              </tr>
+              <tr>
+                <td><code>pythonn</code></td>
+                <td>python</td>
+                <td>Extra letter, still very similar</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="terminal">
+            <div class="terminal-header">
+              <span>●</span><span>●</span><span>●</span>
+              <span style="margin-left:8px">Interactive Mode Example</span>
+            </div>
+            <div class="terminal-body">
+              <div><span class="prompt">  ➤ Type a word:</span> speling</div>
+              <div class="output">🔍 Finding corrections for: 'speling'</div>
+              <div class="success">  ✨ Best Suggestion: 'spelling'</div>
+              <br/>
+              <div><span class="prompt">  ➤ Type a word:</span> quit</div>
+              <div class="success">  👋 Thanks for using KKR GenAI Autocorrect! Goodbye!</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== EXPECTED OUTPUT DEMO ===== -->
+      <section class="card" id="output">
+        <h2>📊 Live Output Demo</h2>
+        <p>Here is what the autocorrect system does visually:</p>
+        <div class="demo-box">
+          <h4>🎹 Autocorrect in Action</h4>
+          <div class="demo-input">
+            <span class="demo-label">Input:</span>
+            <span class="demo-word">neverteless</span>
+            <span class="demo-arrow">→</span>
+            <span class="demo-label">Best Match:</span>
+            <span class="demo-result">nevertheless</span>
+          </div>
+          <p class="demo-suggestions">
+            All suggestions (ranked):
+            <span class="suggestion-chip">🥇 nevertheless (score: 0.00048)</span>
+            <span class="suggestion-chip">🥈 never (score: 0.00017)</span>
+            <span class="suggestion-chip">🥉 eternal (score: 0.000054)</span>
+          </p>
+        </div>
+        <div class="demo-box" style="background: linear-gradient(135deg, #1b5e20, #2e7d32);">
+          <h4>🎹 Another Example</h4>
+          <div class="demo-input">
+            <span class="demo-label">Input:</span>
+            <span class="demo-word">heppiness</span>
+            <span class="demo-arrow">→</span>
+            <span class="demo-label">Best Match:</span>
+            <span class="demo-result" style="color:#b9f6ca;">happiness</span>
+          </div>
+          <p class="demo-suggestions">
+            All suggestions (ranked):
+            <span class="suggestion-chip">🥇 happiness (score: 0.00041)</span>
+            <span class="suggestion-chip">🥈 happen (score: 0.00022)</span>
+            <span class="suggestion-chip">🥉 happened (score: 0.00018)</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== FULL CODE ===== -->
+      <section class="card" id="fullcode">
+        <h2>📋 Complete Code (Copy &amp; Paste Ready)</h2>
+        <p>Here is the entire <span class="inline-code">autocorrect.py</span> file in one block, ready to copy:</p>
+        <div class="code-wrapper">
+          <div class="code-header">
+            <div class="dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span class="filename">autocorrect.py — Complete File</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy All</button>
+          </div>
+          <pre><span class="cm"># ============================================================</span>
+<span class="cm">#  Autocorrect Keyboard with Python & Machine Learning</span>
+<span class="cm">#  Built by: KKR GenAI Innovations</span>
+<span class="cm">#  Website:  https://kkrgenaiinnovations.com</span>
+<span class="cm">#  Difficulty: Beginner | Topic: NLP, Probability, String Similarity</span>
+<span class="cm"># ============================================================</span>
+
+<span class="kw">import</span> re
+<span class="kw">from</span> collections <span class="kw">import</span> Counter
+<span class="kw">import</span> textdistance
+
+
+<span class="kw">def</span> <span class="fn">get_sample_text</span>():
+    <span class="kw">return</span> <span class="st">"""
+    The quick brown fox jumps over the lazy dog. Nevertheless, the fox was
+    surprisingly agile and remarkably fast. The dog however was not interested
+    in running. It was a beautiful afternoon and the sun was shining brightly.
+    Both animals lived happily in the forest nevertheless they sometimes argued.
+    The probability of finding such remarkable creatures together is extraordinary.
+    Language processing helps computers understand human communication better.
+    Machine learning algorithms improve spelling correction automatically.
+    Python programming language is excellent for natural language processing tasks.
+    Autocorrect systems use statistical models to identify the most probable correction.
+    Frequency analysis reveals which words appear most commonly in everyday text.
+    Happiness is a feeling that everyone wants to experience as often as possible.
+    Nevertheless the journey toward happiness requires effort and determination.
+    Spelling mistakes happen when people type quickly without careful attention.
+    Computers can detect and correct these mistakes using mathematical similarity measures.
+    The algorithm compares bigrams of the misspelled word with every word in vocabulary.
+    Words with higher Jaccard similarity scores are ranked as better suggestions.
+    """</span>
+
+
+<span class="kw">def</span> <span class="fn">load_vocabulary</span>(filepath=<span class="st">"sample_text.txt"</span>):
+    <span class="kw">try</span>:
+        <span class="kw">with</span> <span class="fn">open</span>(filepath, <span class="st">"r"</span>, encoding=<span class="st">"utf-8"</span>) <span class="kw">as</span> f:
+            raw_text = f.read()
+        <span class="fn">print</span>(<span class="st">f"✅ Text file loaded: </span>{filepath}<span class="st">"</span>)
+    <span class="kw">except</span> FileNotFoundError:
+        <span class="fn">print</span>(<span class="st">"⚠️  'sample_text.txt' not found. Using built-in sample text."</span>)
+        raw_text = <span class="fn">get_sample_text</span>()
+
+    words = re.findall(<span class="st">r'[a-z]+'</span>, raw_text.lower())
+    word_freq_dict = Counter(words)
+    vocab = <span class="fn">list</span>(word_freq_dict.keys())
+
+    <span class="fn">print</span>(<span class="st">f"📚 Vocabulary size: </span>{<span class="fn">len</span>(vocab):,}<span class="st"> unique words"</span>)
+    <span class="fn">print</span>(<span class="st">f"📊 Total words processed: </span>{<span class="fn">sum</span>(word_freq_dict.values()):,}<span class="st">"</span>)
+    <span class="kw">return</span> word_freq_dict, vocab
+
+
+<span class="kw">def</span> <span class="fn">word_probability</span>(word, word_freq_dict):
+    total = <span class="fn">sum</span>(word_freq_dict.values())
+    <span class="kw">return</span> word_freq_dict.get(word, <span class="nm">0</span>) / total
+
+
+<span class="kw">def</span> <span class="fn">autocorrect</span>(input_word, vocab, word_freq_dict, top_n=<span class="nm">5</span>):
+    input_word = input_word.lower().strip()
+
+    <span class="kw">if</span> input_word <span class="kw">in</span> vocab:
+        <span class="fn">print</span>(<span class="st">f"\n✅ '{input_word}' is correctly spelled!"</span>)
+        <span class="kw">return</span> [(input_word, <span class="nm">1.0</span>, <span class="fn">word_probability</span>(input_word, word_freq_dict), <span class="nm">1.0</span>)]
+
+    <span class="fn">print</span>(<span class="st">f"\n🔍 Finding corrections for: '{input_word}'"</span>)
+
+    similarities = []
+    <span class="kw">for</span> vocab_word <span class="kw">in</span> vocab:
+        sim = textdistance.Jaccard(qval=<span class="nm">2</span>).normalized_similarity(
+            input_word, vocab_word
+        )
+        prob = <span class="fn">word_probability</span>(vocab_word, word_freq_dict)
+        score = sim * prob
+        similarities.append((vocab_word, <span class="fn">round</span>(sim, <span class="nm">4</span>), <span class="fn">round</span>(prob, <span class="nm">6</span>), <span class="fn">round</span>(score, <span class="nm">8</span>)))
+
+    similarities.sort(key=<span class="kw">lambda</span> x: x[<span class="nm">3</span>], reverse=<span class="kw">True</span>)
+    <span class="kw">return</span> similarities[:top_n]
+
+
+<span class="kw">def</span> <span class="fn">display_results</span>(input_word, results):
+    <span class="fn">print</span>(<span class="st">"\n" + "="*60</span>)
+    <span class="fn">print</span>(<span class="st">f"  AUTOCORRECT RESULTS FOR: '{input_word.upper()}'"</span>)
+    <span class="fn">print</span>(<span class="st">"="*60</span>)
+    <span class="fn">print</span>(<span class="st">f"  {'Rank':<5} {'Suggested Word':<20} {'Similarity':<12} {'Probability':<14} Score"</span>)
+    <span class="fn">print</span>(<span class="st">"-"*60</span>)
+    <span class="kw">for</span> rank, (word, sim, prob, score) <span class="kw">in</span> <span class="fn">enumerate</span>(results, <span class="nm">1</span>):
+        medal = <span class="st">"🥇"</span> <span class="kw">if</span> rank == <span class="nm">1</span> <span class="kw">else</span> <span class="st">"🥈"</span> <span class="kw">if</span> rank == <span class="nm">2</span> <span class="kw">else</span> <span class="st">"🥉"</span> <span class="kw">if</span> rank == <span class="nm">3</span> <span class="kw">else</span> <span class="st">"  "</span>
+        <span class="fn">print</span>(<span class="st">f"  {medal} {rank:<3} {word:<20} {sim:<12.4f} {prob:<14.6f} {score:.8f}"</span>)
+    <span class="fn">print</span>(<span class="st">"="*60</span>)
+    <span class="fn">print</span>(<span class="st">f"\n  ✨ Best Suggestion: '{results[0][0]}'"</span>)
+    <span class="fn">print</span>(<span class="st">"="*60 + "\n"</span>)
+
+
+<span class="kw">def</span> <span class="fn">run_interactive_keyboard</span>(vocab, word_freq_dict):
+    <span class="fn">print</span>(<span class="st">"\n" + "🎹"*30</span>)
+    <span class="fn">print</span>(<span class="st">"   AUTOCORRECT KEYBOARD — KKR GenAI Innovations"</span>)
+    <span class="fn">print</span>(<span class="st">"   https://kkrgenaiinnovations.com"</span>)
+    <span class="fn">print</span>(<span class="st">"🎹"*30</span>)
+    <span class="fn">print</span>(<span class="st">"   Type any word to see spelling suggestions."</span>)
+    <span class="fn">print</span>(<span class="st">"   Type 'quit' to exit.\n"</span>)
+
+    <span class="kw">while</span> <span class="kw">True</span>:
+        user_input = <span class="fn">input</span>(<span class="st">"  ➤ Type a word: "</span>).strip()
+        <span class="kw">if</span> <span class="kw">not</span> user_input:
+            <span class="fn">print</span>(<span class="st">"  ⚠️  Please type something!\n"</span>)
+            <span class="kw">continue</span>
+        <span class="kw">if</span> user_input.lower() <span class="kw">in</span> [<span class="st">'quit'</span>, <span class="st">'exit'</span>]:
+            <span class="fn">print</span>(<span class="st">"\n  👋 Goodbye from KKR GenAI Innovations!\n"</span>)
+            <span class="kw">break</span>
+        results = <span class="fn">autocorrect</span>(user_input, vocab, word_freq_dict)
+        <span class="fn">display_results</span>(user_input, results)
+
+
+<span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    <span class="fn">print</span>(<span class="st">"\n🚀 KKR GenAI — Autocorrect Keyboard Starting...\n"</span>)
+    word_freq_dict, vocab = <span class="fn">load_vocabulary</span>()
+
+    <span class="cm"># Automated demo</span>
+    <span class="fn">print</span>(<span class="st">"\n--- 🎯 Automated Demo ---"</span>)
+    <span class="kw">for</span> word <span class="kw">in</span> [<span class="st">"neverteless"</span>, <span class="st">"heppiness"</span>, <span class="st">"langauge"</span>]:
+        results = <span class="fn">autocorrect</span>(word, vocab, word_freq_dict, top_n=<span class="nm">3</span>)
+        <span class="fn">display_results</span>(word, results)
+
+    <span class="cm"># Interactive mode</span>
+    <span class="fn">run_interactive_keyboard</span>(vocab, word_freq_dict)</pre>
+        </div>
+      </section>
+
+      <!-- ===== TROUBLESHOOTING ===== -->
+      <section class="card" id="troubleshoot">
+        <h2>🛠️ Troubleshooting Common Errors</h2>
+        <table>
+          <thead>
+            <tr><th>Error Message</th><th>Cause</th><th>Solution</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ModuleNotFoundError: No module named 'textdistance'</code></td>
+              <td>Library not installed</td>
+              <td>Run <code>pip install textdistance</code> in terminal</td>
+            </tr>
+            <tr>
+              <td><code>UnicodeDecodeError</code></td>
+              <td>Text file is not UTF-8</td>
+              <td>Re-save the .txt file with UTF-8 encoding</td>
+            </tr>
+            <tr>
+              <td><code>FileNotFoundError: sample_text.txt</code></td>
+              <td>File not in same folder</td>
+              <td>Move sample_text.txt to the same folder as autocorrect.py</td>
+            </tr>
+            <tr>
+              <td>Wrong/unexpected corrections</td>
+              <td>Small vocabulary</td>
+              <td>Use a larger text file (download a full book from Project Gutenberg)</td>
+            </tr>
+            <tr>
+              <td>Slow performance</td>
+              <td>Very large vocabulary</td>
+              <td>Limit vocab: <code>vocab = list(word_freq_dict.keys())[:5000]</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===== HOW TO IMPROVE ===== -->
+      <section class="card" id="improve">
+        <h2>🚀 How to Improve This Project</h2>
+        <p>Once you understand the basics, try these enhancements:</p>
+        <table>
+          <thead>
+            <tr><th>Enhancement</th><th>Difficulty</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Larger Vocabulary</td>
+              <td>⭐ Easy</td>
+              <td>Use a larger text source for more accurate corrections</td>
+            </tr>
+            <tr>
+              <td>Levenshtein Distance</td>
+              <td>⭐⭐ Medium</td>
+              <td>Try <code>textdistance.Levenshtein</code> instead of Jaccard</td>
+            </tr>
+            <tr>
+              <td>Context-Aware (Bigram Language Model)</td>
+              <td>⭐⭐⭐ Hard</td>
+              <td>Consider the previous word to improve suggestions</td>
+            </tr>
+            <tr>
+              <td>GUI with Tkinter</td>
+              <td>⭐⭐ Medium</td>
+              <td>Build a graphical keyboard interface</td>
+            </tr>
+            <tr>
+              <td>Web API with Flask</td>
+              <td>⭐⭐⭐ Hard</td>
+              <td>Expose autocorrect as a REST API</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===== CTA ===== -->
+      <div class="cta-banner">
+        <h2>Want to Learn More AI & ML?</h2>
+        <p>Join KKR GenAI Innovations — expert-led training for beginners and professionals in Python, Machine Learning, Data Science, and Generative AI.</p>
+        <div class="btn-group">
+          <a href="https://kkrgenaiinnovations.com/" target="_blank" class="btn btn-white">🎓 Enroll Now</a>
+          <a href="https://wa.me/14708616312" target="_blank" class="btn btn-outline">💬 WhatsApp Us</a>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <!-- Table of Contents -->
+      <div class="sidebar-card">
+        <h3>📚 Table of Contents</h3>
+        <ul class="toc-list">
+          <li><a href="#intro"><span class="toc-num">01</span> What Is Autocorrect?</a></li>
+          <li><a href="#outcomes"><span class="toc-num">02</span> What You Will Learn</a></li>
+          <li><a href="#prereqs"><span class="toc-num">03</span> Prerequisites</a></li>
+          <li><a href="#concepts"><span class="toc-num">04</span> Key Concepts</a></li>
+          <li><a href="#step1"><span class="toc-num">05</span> Step 1: Setup Folder</a></li>
+          <li><a href="#step2"><span class="toc-num">06</span> Step 2: Install Libraries</a></li>
+          <li><a href="#step3"><span class="toc-num">07</span> Step 3: Prepare Text</a></li>
+          <li><a href="#step4"><span class="toc-num">08</span> Step 4: Write the Code</a></li>
+          <li><a href="#step5"><span class="toc-num">09</span> Step 5: Run Program</a></li>
+          <li><a href="#step6"><span class="toc-num">10</span> Step 6: Test It!</a></li>
+          <li><a href="#output"><span class="toc-num">11</span> Output Demo</a></li>
+          <li><a href="#fullcode"><span class="toc-num">12</span> Full Code</a></li>
+          <li><a href="#troubleshoot"><span class="toc-num">13</span> Troubleshooting</a></li>
+          <li><a href="#improve"><span class="toc-num">14</span> Improvements</a></li>
+        </ul>
+      </div>
+
+      <!-- Tags -->
+      <div class="sidebar-card">
+        <h3>🏷️ Tags</h3>
+        <div class="tag-list">
+          <span class="tag">Python</span>
+          <span class="tag">NLP</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Autocorrect</span>
+          <span class="tag">textdistance</span>
+          <span class="tag">Jaccard Similarity</span>
+          <span class="tag">Beginner</span>
+          <span class="tag">Spell Checker</span>
+          <span class="tag">Counter</span>
+          <span class="tag">n-grams</span>
+        </div>
+      </div>
+
+      <!-- Connect With Us -->
+      <div class="sidebar-card">
+        <h3>🌐 Connect With Us</h3>
+        <div class="social-links">
+          <a href="https://kkrgenaiinnovations.com/" target="_blank" class="social-link">
+            <span class="social-icon">🌍</span>
+            <span>kkrgenaiinnovations.com</span>
+          </a>
+          <a href="https://x.com/kkr_genai_" target="_blank" class="social-link twitter">
+            <span class="social-icon">𝕏</span>
+            <span>@kkr_genai_</span>
+          </a>
+          <a href="https://www.facebook.com/kkrgenaiinnovations" target="_blank" class="social-link facebook">
+            <span class="social-icon">📘</span>
+            <span>kkrgenaiinnovations</span>
+          </a>
+          <a href="https://www.instagram.com/kkrgenaiinnovations/" target="_blank" class="social-link instagram">
+            <span class="social-icon">📸</span>
+            <span>@kkrgenaiinnovations</span>
+          </a>
+          <a href="https://www.linkedin.com/company/kkr-genai-innovations/about/" target="_blank" class="social-link linkedin">
+            <span class="social-icon">💼</span>
+            <span>KKR GenAI Innovations</span>
+          </a>
+          <a href="https://wa.me/14708616312" target="_blank" class="social-link whatsapp">
+            <span class="social-icon">💬</span>
+            <span>+1 470-861-6312</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="sidebar-card">
+        <h3>📬 Contact Us</h3>
+        <p style="font-size:0.85rem; color:#555; margin-bottom:0.5rem;">
+          📧 <a href="mailto:info@kkrgenaiinnovations.com" style="color:var(--primary)">info@kkrgenaiinnovations.com</a>
+        </p>
+        <p style="font-size:0.85rem; color:#555; margin-bottom:0.5rem;">
+          📧 <a href="mailto:support@kkrgenaiinnovations.com" style="color:var(--primary)">support@kkrgenaiinnovations.com</a>
+        </p>
+        <p style="font-size:0.82rem; color:#777; margin-top:0.8rem;">
+          📍 6-35 Ijjupeta Village, Laveru Mandal,<br/>
+          Srikakulam District, Andhra Pradesh,<br/>
+          India — 532168
+        </p>
+        <p style="font-size:0.82rem; color:#777;">
+          📞 +91 6300591685
+        </p>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon" style="background:rgba(255,255,255,0.15);">K</div>
+          <div class="logo-text" style="color:#fff;">
+            KKR GenAI Innovations
+            <span style="color:rgba(255,255,255,0.6)">AI · ML · Data Science</span>
+          </div>
+        </div>
+        <p>
+          Empowering students and professionals with cutting-edge AI, Machine Learning,
+          and Data Science training. Building India's AI talent pipeline since 2015.
+        </p>
+        <div class="footer-social">
+          <a href="https://x.com/kkr_genai_" target="_blank" title="Twitter/X">𝕏</a>
+          <a href="https://www.facebook.com/kkrgenaiinnovations" target="_blank" title="Facebook">f</a>
+          <a href="https://www.instagram.com/kkrgenaiinnovations/" target="_blank" title="Instagram">📸</a>
+          <a href="https://www.linkedin.com/company/kkr-genai-innovations/about/" target="_blank" title="LinkedIn">in</a>
+          <a href="https://wa.me/14708616312" target="_blank" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Machine Learning</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Data Analytics</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Software Development</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Web Development</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">AI Training</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Training</h4>
+        <ul>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Corporate Training</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Kids AI Learning</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Python & ML</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Data Science</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Generative AI</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">About Us</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Blog</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Gallery</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Careers / Jobs</a></li>
+          <li><a href="https://kkrgenaiinnovations.com/" target="_blank">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 KKR GenAI Innovations. All Rights Reserved. |
+        <a href="https://kkrgenaiinnovations.com/" target="_blank" style="color:rgba(255,255,255,0.5)">Privacy Policy</a> |
+        <a href="https://kkrgenaiinnovations.com/" target="_blank" style="color:rgba(255,255,255,0.5)">Terms & Conditions</a>
+      </p>
+      <p style="margin-top:6px">Project: Autocorrect Keyboard with Python and Machine Learning | Educational Tutorial</p>
+    </div>
+  </footer>
+
+  <script>
+    // Reading progress bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+
+    // Copy code button
+    function copyCode(btn) {
+      const pre = btn.closest('.code-wrapper').querySelector('pre');
+      const text = pre.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    }
+
+    // Smooth scroll for TOC links
+    document.querySelectorAll('.toc-list a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>

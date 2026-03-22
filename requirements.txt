@@ -1,0 +1,15 @@
+# ============================================================
+# Requirements for: Autocorrect Keyboard with Python & ML
+# Project by: KKR GenAI Innovations
+# Website:    https://kkrgenaiinnovations.com
+# Install:    pip install -r requirements.txt
+# ============================================================
+
+# textdistance — provides string similarity algorithms
+# including Jaccard, Levenshtein, Hamming, etc.
+textdistance>=4.6.0
+
+# NOTE: The following libraries are Python built-ins.
+# They are already included with Python — no installation needed:
+#   re          — regular expressions (text pattern matching)
+#   collections — Counter for word frequency counting
